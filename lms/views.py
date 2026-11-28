@@ -10,6 +10,7 @@ from lms.models import Course, Lesson, Subscription
 from lms.paginators import CustomPagination
 from lms.serializers import CourseSerializer, LessonSerializer
 from users.permissions import IsModer
+from lms.tasks import send_course_update_email
 
 
 class CourseViewSet(viewsets.ModelViewSet):
@@ -28,6 +29,11 @@ class CourseViewSet(viewsets.ModelViewSet):
         elif self.action == 'destroy':
             self.permission_classes = [~IsModer]
         return [permission() for permission in self.permission_classes]
+
+    def perform_update(self, serializer):
+        """Сохраняет изменения курса и запускает асинхронную рассылку писем подписчикам."""
+        course = serializer.save()
+        send_course_update_email.delay(course.id)
 
 
 class LessonListAPIView(generics.ListAPIView):
