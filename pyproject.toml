@@ -5,9 +5,14 @@ description = ""
 authors = [
     {name = "lutovinova_mariya",email = "bukovka09@gmail.com"}
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.14,<4.0"
 dependencies = [
-    "stripe (>=17.1.0,<18.0.0)"
+    "stripe (>=17.1.0,<18.0.0)",
+    "celery (==5.4.0)",
+    "redis (==5.0.8)",
+    "django-celery-beat (>=2.9.0,<3.0.0)",
+    "packaging (>=26.4,<27.0)",
+    "kombu (==5.4.2)"
 ]
 
 
