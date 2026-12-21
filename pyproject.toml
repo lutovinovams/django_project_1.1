@@ -5,8 +5,21 @@ description = ""
 authors = [
     {name = "lutovinova_mariya",email = "bukovka09@gmail.com"}
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.14,<4.0"
 dependencies = [
+    "stripe (>=17.1.0,<18.0.0)",
+    "celery (==5.4.0)",
+    "redis (==5.0.8)",
+    "django-celery-beat (>=2.9.0,<3.0.0)",
+    "packaging (>=26.4,<27.0)",
+    "kombu (==5.4.2)",
+    "djangorestframework (>=3.18.3,<4.0.0)",
+    "psycopg2-binary (>=2.9.13,<3.0.0)",
+    "djangorestframework-simplejwt (>=5.3.1)",
+    "django-filter (>=24.2)",
+    "drf-spectacular (>=0.27.2)",
+    "python-dotenv (>=1.0.1)",
+    "pillow (>=10.3.0)",
 ]
 
 
