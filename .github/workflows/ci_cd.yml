@@ -87,7 +87,7 @@ jobs:
       - name: Run Flake8 linter
         run: |
           pip install --no-cache-dir flake8
-          flake8 . --max-line-length=120 --exclude=.git,__pycache__,migrations,.venv,venv
+          flake8 . 
 
   build:
     name: 3. Build Docker Image
