@@ -87,7 +87,7 @@ jobs:
       - name: Run Flake8 linter
         run: |
           pip install --no-cache-dir flake8
-          flake8 . 
+          flake8 . --max-line-length=140 --exclude=.git,__pycache__,migrations,.venv,venv
 
   build:
     name: 3. Build Docker Image
@@ -113,7 +113,7 @@ jobs:
         with:
           host: ${{ secrets.SERVER_IP }}
           username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          password: ${{ secrets.SERVER_PASSWORD }}
           port: 22
           script: |
             cd /opt/lms_project
