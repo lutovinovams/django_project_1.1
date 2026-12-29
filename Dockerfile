@@ -13,8 +13,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN pip install --no-cache-dir "poetry>=2.0.0" \
     && poetry config virtualenvs.create false
 
-COPY pyproject.toml ./
-RUN poetry install --no-interaction --no-ansi --no-root
+COPY pyproject.toml poetry.lock* ./
+RUN poetry lock && poetry install --no-interaction --no-ansi --no-root
 
 COPY . .
 
