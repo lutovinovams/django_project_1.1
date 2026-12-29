@@ -1,7 +1,7 @@
-services:
+﻿services:
   db:
     image: postgres:16-alpine
-    restart: unless-stopped
+    restart: always
     env_file:
       - .env
     expose:
@@ -16,7 +16,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    restart: unless-stopped
+    restart: always
     command: redis-server --appendonly yes
     expose:
       - "6379"
@@ -30,12 +30,12 @@ services:
 
   web:
     build: .
-    restart: unless-stopped
-    command: sh -c "poetry run python manage.py migrate && poetry run python manage.py runserver 0.0.0.0:8000"
+    restart: always
+    command: sh -c "python manage.py migrate && gunicorn django_project_1.wsgi:application --bind 0.0.0.0:8000 --workers 3"
     volumes:
       - .:/app
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     env_file:
       - .env
     depends_on:
@@ -46,8 +46,8 @@ services:
 
   celery:
     build: .
-    restart: unless-stopped
-    command: poetry run celery -A django_project_1 worker -l info
+    restart: always
+    command: celery -A django_project_1 worker -l info
     volumes:
       - .:/app
     env_file:
@@ -60,8 +60,8 @@ services:
 
   celery-beat:
     build: .
-    restart: unless-stopped
-    command: poetry run celery -A django_project_1 beat -l info
+    restart: always
+    command: celery -A django_project_1 beat -l info
     volumes:
       - .:/app
     env_file:

@@ -2,6 +2,7 @@ from django.core.management.base import BaseCommand
 from users.models import User, Payment
 from lms.models import Course, Lesson
 
+
 class Command(BaseCommand):
     help = 'Заполнение таблицы платежей тестовыми данными'
 

@@ -203,3 +203,4 @@ CELERY_BEAT_SCHEDULE = {
         'schedule': crontab(hour=0, minute=0),  # Запуск каждый день в 00:00
     },
 }
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '51.250.42.65']
