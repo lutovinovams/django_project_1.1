@@ -1,4 +1,4 @@
-name: CI/CD Pipeline
+﻿name: CI/CD Pipeline
 
 on:
   push:
@@ -50,7 +50,6 @@ jobs:
         run: |
           pip install --no-cache-dir "poetry>=2.0.0"
           poetry config virtualenvs.create false
-          rm -f poetry.lock
           poetry install --no-interaction --no-ansi --no-root
 
       - name: Run Django tests
@@ -65,7 +64,7 @@ jobs:
           CELERY_BROKER_URL: redis://127.0.0.1:6379/0
           CELERY_RESULT_BACKEND: redis://127.0.0.1:6379/0
           STRIPE_API_KEY: "sk_test_dummy_key"
-        run: python manage.py test
+        run: poetry run python manage.py test
 
   deploy:
     name: Deploy to Remote Server
